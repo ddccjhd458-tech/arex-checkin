@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- 제목: 공항철도 출퇴근 앱 - 구글 안내 팝업 없이 열기 (2026-12-11) -->
+<!-- 제목: 공항철도 출퇴근 앱 - 팝업 없이 열기 + 휴대폰 등록 유지 (2026-12-11) -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -13,7 +13,19 @@
 </style>
 </head>
 <body>
-<iframe title="공항철도 출퇴근" allow="geolocation *"
-  src="https://script.google.com/macros/s/AKfycbwXlNuuWSrPj6Z1Ll_R8b3f__tnmRgnBK240y-_DaD5tuzoDqlz0Is9_Nno6h5V2Qmi/exec"></iframe>
+<iframe id="app" title="공항철도 출퇴근" allow="geolocation *"></iframe>
+<script>
+  // 휴대폰ID를 이 페이지에 저장해 두고 앱에 전달합니다.
+  var id = '';
+  try {
+    id = localStorage.getItem('arexDeviceId') || '';
+    if (!id) {
+      id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+      localStorage.setItem('arexDeviceId', id);
+    }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  } catch (e) { id = ''; }
+  document.getElementById('app').src = 'https://script.google.com/macros/s/AKfycbwXlNuuWSrPj6Z1Ll_R8b3f__tnmRgnBK240y-_DaD5tuzoDqlz0Is9_Nno6h5V2Qmi/exec' + (id ? '?d=' + id : '');
+</script>
 </body>
 </html>
